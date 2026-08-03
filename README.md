@@ -181,3 +181,11 @@ Built with a long-term vision.
 Focused on engineering quality,
 production reliability,
 and accessible financial technology.
+
+
+
+
+
+This repository is a public showcase of the project architecture and engineering decisions.
+
+The production source code remains private due to intellectual property, proprietary investment logic, and infrastructure security considerations.
