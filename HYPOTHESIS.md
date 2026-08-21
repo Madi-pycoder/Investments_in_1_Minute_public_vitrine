@@ -98,13 +98,63 @@ If we test a direct emotional pain point ("Good news out → Buy now → -20% ne
 #### 5. Results (Post-Analysis)
 *(To be completed 48–72 hours after publication)*
 
-* 2-sec Retention: TBD %
-* Completion Rate: TBD %
-* Views: TBD
-* Profile → Bot Conversion: TBD
-* Other relevant signals: TBD
+* 2-sec Retention: 0 %
+* Completion Rate: None %
+* Views: 1
+* Profile → Bot Conversion: None
+* Other relevant signals: None
 
 #### 6. Learnings & Next Steps
-* Learning: TBD
-* Action Item: TBD
-* Next Experiment: TBD
+* Learning: None
+* Action Item: None
+* Next Experiment: EXP-003
+
+
+
+
+
+
+[EXP-003] Reels #4: Ultra-Minimalist Micro-Hook & Caption-Driven Retention Strategy
+
+* Launch Date: 21.08.2026
+* Channel / Format: Instagram Reels & TikTok
+* Status: 🟡 In Progress (Awaiting publication / Data collection)
+* Target Audience: Beginner investors (Azamat)
+
+
+#### 1. Hypothesis
+If we eliminate multi-line text blocks from the video, leaving only a single high-impact pattern-interrupt hook (3–5 words) with an immediate call-to-action to read the caption (👇), then 5-second retention will exceed >70% and Re-watch Rate will reach >150%, because the user will naturally re-watch the 3–4 second video loop 3–4 times while reading the detailed breakdown in the caption.
+
+#### 2. Context & Previous Launch Baseline
+Baseline (EXP-002): Views = 1, 2-sec Retention = 0%, Completion Rate = 0%.
+Root Cause Analysis: Video #3 failed due to cognitive overload (4 lines of dense text, low text-to-background contrast, and no driver to open the description). Users experienced immediate mental fatigue on second 1–2 and scrolled away.
+
+#### 3. Experiment Changes (Execution)
+Visual: Single high-contrast text overlay (bold text with dark semi-transparent backing / clear drop shadow) centered on screen.
+Text on Video (Pattern Interrupt Hook):
+"Твой ETF — это иллюзия защиты. ⚠️" (or "300 компаний в ETF. Но решают только 10. 🎯")
+"Разбор в описании 👇"
+Caption Strategy (Deep Retention Trap):
+First 2 visible lines (Hook): "❌ Ошибка новичка: купить ETF и думать, что ты защищен. Вот почему 300 компаний в портфеле НЕ спасут от падения 👇"
+Body: Detailed explanation of ETF weight concentration (Top 25 companies weighting >60%), ending with a CTA to the Telegram bot.
+Video Duration: ~3.5–4.5 seconds (short loop).
+
+#### 4. Success Metrics
+Primary: 5-second Retention Rate > 70% (vs. 0% in EXP-002)
+Secondary:
+Re-watch Rate > 150% (Average Watch Time > Video Duration)
+Caption Expand Rate ("More / Ещё" clicks) > 20%
+At least 2–3 Profile Visits / Bio Link clicks within 48 hours
+
+#### 5. Results (Post-Analysis)
+(To be completed 48–72 hours after publication)
+5-sec Retention: TBD %
+Re-watch Rate: TBD %
+Views: TBD
+Profile → Bot Conversion: TBD
+Other relevant signals: TBD
+
+#### 6. Learnings & Next Steps
+Learning: TBD
+Action Item: TBD
+Next Experiment: EXP-004
