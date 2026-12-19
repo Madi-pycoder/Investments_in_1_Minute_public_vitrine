@@ -95,6 +95,7 @@ To protect proprietary scoring weights, deployment secrets, and ongoing academic
 Investments_in_1_Minute_public_vitrine/
 ├── README.md           # System overview, analytical modules, Buffer 1M & benchmarks
 ├── architecture.md     # Detailed data pipeline, database design, caching & retired modules
+├── DEV_LOG.md 
 ├── SECURITY.md         # Threat model, data boundary rules & responsible disclosure
 └── LICENSE             # Repository license
 ```
