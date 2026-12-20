@@ -9395,6 +9395,14 @@ Status
 
 Buffer 1M empirical validation completed; behavioral metrics integrated into the NFTE World Series of Innovation submission.
 
+
+
+
+
+
+
+
+
 ---
 
 Entry #101 — Monte Carlo Legacy Retirement & Engine Consolidation
@@ -9442,6 +9450,13 @@ Status
 
 Legacy Monte Carlo engine removed from production; analytical pipeline consolidated around deterministic risk, compliance, and Buffer 1M modules.
 
+
+
+
+
+
+
+
 ---
 
 Entry #102 — S&P 500 vs. SPUS Benchmark Validation & Compliance Audit
@@ -9486,6 +9501,13 @@ In rule-based financial compliance systems, empirical benchmarking against an in
 Status
 
 S&P 500 (N=503) vs. SPUS benchmark validation completed and documented.
+
+
+
+
+
+
+
 
 ---
 
@@ -9533,3 +9555,60 @@ Architectural efficiency is proven when two-tier caching, batch SQL retrieval, a
 Status
 
 Production load and latency benchmarks verified and locked into system documentation.
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+Entry #104 — Confidence-Gated SEC 10-K Footnote Enrichment & SPUS Benchmark Re-Evaluation
+
+Date: 2026-12-20
+
+⸻
+
+Problem
+
+Empirical validation against the SPUS ETF benchmark (Entry #102) achieved 72.73% baseline agreement (105 false positives), revealing Segment Revenue Omission as the single largest source of false approvals: standardized public market APIs omit product-line revenue breakdowns buried in Form 10-K footnotes (e.g., tobacco, alcohol, mainstream media/gaming, and defense segments).
+
+⸻
+
+Root Cause
+
+Consolidated income statements aggregate multi-segment conglomerates under primary GICS codes, allowing issuers with >5% impermissible segment revenue (such as MO, PM, BF-B, DIS, FOXA, NOC) to pass Stage-2 quantitative ratio ceilings when evaluated solely on public API payloads.
+
+⸻
+
+Solution
+
+1. Decoupled SEC EDGAR & LLM Extraction Pipeline: Built an asynchronous enrichment worker (services/sec_segment_extractor.py) that fetches latest Form 10-K filings via SEC EDGAR (asyncio.Semaphore(5) rate-limited), isolates Item 8 segment/disaggregated revenue footnotes, and extracts impermissible segment exposure via OpenRouter (deepseek/deepseek-chat) enforced by strict Pydantic v2 contracts and mandatory verbatim_quote provenance.
+2. Cost-Aware Routing & Fail-Safe Gate: Routed only provisionally COMPLIANT constituents (N=279) through the LLM pass and enforced a confidence gate (confidence < 0.85 on positive detections $\rightarrow$ TX_STATE_WITHHELD) to preserve the *"No Data, No Judgment"* invariant without loading heavy HTML parsers onto the live 2 GB RAM VPS.
+3. **Full-Universe Benchmark Evaluation (scripts/run_segment_eval.py):** Re-evaluated all N=503 S&P 500 constituents against SPUS before and after footnote enrichment.
+
+⸻
+
+Results
+
+* False Positives Reduced: Cut baseline false positives by 19.0% (105 → 85), catching hidden impermissible segments across tobacco (MO, PM), alcohol (BF-B), entertainment/gaming (DIS, FOXA, NWSA, TTWO), pork (HRL), and defense (NOC, HII, TXT).
+* Benchmark Agreement Improved: Lifted overall SPUS agreement from **72.73% (344/473, $\kappa = 0.436$) to 76.06% (359/472, $\kappa = 0.518$)** while routing 1 ambiguous issuer (HAS) to TX_STATE_WITHHELD.
+* Unit Economics: Processed all 279 provisionally compliant filings (1,620,136 total tokens) for $0.2300 (<$0.001 per issuer).
+
+⸻
+
+Architectural Insight
+
+LLMs should not replace deterministic financial accounting rules; when bounded by strict Pydantic schemas, verbatim source quotes, and confidence-based withholding gates, they act as high-leverage, low-cost parsers that close unstructured disclosure gaps while preserving audit traceability.
+
+⸻
+
+Status
+
+SEC 10-K footnote segment enrichment pipeline validated and documented; research artifacts isolated from the live production VPS container.
