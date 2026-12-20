@@ -25,6 +25,7 @@ To address data ambiguity in automated ethical screening, the platform implement
 * **Fail-Safe Data Gate (*"No Data, No Judgment"*):** Prevents false-positive compliance classifications when fundamental disclosures, debt ratios, or FX rates are missing or stale.
 * **Exact Fixed-Point Accounting:** Uses `NUMERIC(24,6)` semantics and an **append-only dividend purification ledger** (preventing destructive `UPDATE`/`DELETE` mutations) alongside cross-currency normalization for international issuers.
 * **Benchmark Validation:** Validated across N=503 S&P 500 constituents (including look-through holdings screening on major index ETFs) against institutional reference benchmarks.
+* **LLM-Assisted SEC 10-K Footnote Enrichment:** To resolve *Segment Revenue Omission* false positives in standardized public market feeds, provisionally compliant issuers undergo an asynchronous secondary extraction pass over SEC EDGAR Form 10-K segment notes (`deepseek/deepseek-chat` with strict Pydantic v2 schema validation and verbatim quote grounding). Across all 279 provisionally compliant S&P 500 constituents (1.62M tokens, **$0.23** total cost), footnote enrichment reduces false positives by **19.0%** (`105 → 85`) and lifts SPUS benchmark agreement from **72.73% to 76.06%** (`Cohen's κ: 0.436 → 0.518`).
 
 ### 3. Buffer 1M — Irregular-Income Liquidity Simulator
 Developed within the ecosystem and submitted to the **NFTE World Series of Innovation (Fall 2026)**, **Buffer 1M** is a 60-second interactive stress-testing simulator designed for freelancers, gig workers, and students with volatile cash flows:
@@ -70,6 +71,7 @@ Iterative profiling across database queries, async I/O batching, and vectorized 
 | **S&P 500 (N=501) Warm Screening** | `671.0 s` | **`2.61 s`** (`257×` speedup) | Two-tier Redis + PostgreSQL market-data caching |
 | **Sustained API / Bot Throughput** | Sequential blocking | **`180+ RPS`** | Decoupled background worker & non-blocking AsyncIO loop |
 | **Portfolio Risk & Regime Diagnosis** | `~120 s` | **`~7–8 s`** | Vectorized NumPy tail-risk compute & shared decision-layer caching |
+| **S&P 500 (N=503) SPUS Alignment** | `72.73%` (`κ = 0.436`, 105 FP) | **`76.06%` (`κ = 0.518`, 85 FP)** | Confidence-gated SEC 10-K LLM footnote extraction (**$0.23** total cost) |
 
 ---
 
@@ -84,6 +86,7 @@ Iterative profiling across database queries, async I/O batching, and vectorized 
 | **Quantitative Compute** | NumPy, Pandas | Vectorized tail-risk metrics, covariance, and drawdown analysis |
 | **Data Contracts** | Pydantic v2 | Strict boundary validation and domain exception hierarchy |
 | **Infrastructure & QA** | Docker, Docker Compose, `pytest` | Containerized deployment and automated regression testing |
+| **Document Enrichment & Evals** | OpenRouter API (`DeepSeek`), SEC EDGAR, `BeautifulSoup4` | Asynchronous 10-K segment extraction with verbatim quote grounding |
 
 ---
 
