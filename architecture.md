@@ -81,6 +81,7 @@ Each active domain engine operates as an isolated module consuming validated Pyd
 * **Buffer 1M Liquidity Simulator:**
   * Models sequential irregular-income shocks ("dry months") against fixed baseline obligations over a 60-second interactive flow.
   * Produces a deterministic **Survival Score (0–100)** and recommended emergency reserve targets calibrated to income volatility.
+* **Confidence-Gated 10-K Footnote Enrichment (Offline/Batch)**: Provisionally compliant US equities undergo an asynchronous secondary extraction pass over SEC EDGAR Form 10-K business-segment footnotes using structured LLM outputs (`Pydantic v2`) with mandatory verbatim quote provenance. Detections with confidence `< 0.85` degrade safely to `TX_STATE_WITHHELD`, keeping heavy HTML/XML parsing decoupled from the live `1 vCPU / 2 GB RAM` production container.
 
 ### 3. Normalized Market Data Boundary & Two-Tier Caching
 External market and fundamental providers are treated as high-latency, failure-prone dependencies:
