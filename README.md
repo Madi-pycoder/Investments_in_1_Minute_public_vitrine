@@ -9,7 +9,7 @@
 
 **Investments in 1 Minute** is an independent systems engineering and applied quantitative research project developed by **Madi Kalamzhan**. 
 
-What began as an educational Telegram interface evolved over 99+ documented engineering iterations into a modular financial analytics platform. Rather than optimizing for commercial user acquisition, the project serves as an R&D testbed exploring how institutional-grade portfolio diagnostics, deterministic compliance accounting, and liquidity stress simulation can operate reliably on a single-node **1 vCPU / 2 GB RAM VPS**.
+What began as an educational Telegram interface evolved over 100+ documented engineering iterations into a modular financial analytics platform. Rather than optimizing for commercial user acquisition, the project serves as an R&D testbed exploring how institutional-grade portfolio diagnostics, deterministic compliance accounting, and liquidity stress simulation can operate reliably on a single-node **1 vCPU / 2 GB RAM VPS**.
 
 ---
 
