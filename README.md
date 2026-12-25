@@ -117,5 +117,5 @@ Investments_in_1_Minute_public_vitrine/
 ## Author & Links
 
 * **Author:** Madi Kalamzhan — Student Researcher & FinTech Systems Engineer (Nazarbayev Intellectual School, Almaty)
-* **LinkedIn:** [https://linkedin.com](www.linkedin.com/in/madi-kalamzhan)
+* **LinkedIn:** [www.linkedin.com/in/madi-kalamzhan]
 * **Disclaimer:** *This repository documents an independent software engineering and quantitative modeling project. Nothing herein constitutes financial, investment, or religious-legal advice.*
